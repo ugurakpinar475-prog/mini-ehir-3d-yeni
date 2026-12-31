@@ -1,0 +1,7 @@
+plugins { id "com.android.application" }
+android {
+  namespace "com.minisehir.oyun"
+  compileSdk 35
+  defaultConfig { applicationId "com.minisehir.oyun"; minSdk 24; targetSdk 35; versionCode 38; versionName "38" }
+  signingConfigs { debug { storeFile file("test.keystore"); storePassword "android"; keyAlias "test"; keyPassword "android" } }
+}
