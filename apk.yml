@@ -1,4 +1,4 @@
-name: APK
+name: APK-YENI
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -9,7 +9,22 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - name: Three.js'i oyunun içine al (internetsiz çalışsın)
+      - name: Dosyalari yerlerine koy
+        run: |
+          mkdir -p app/src/main/assets app/src/main/java/com/minisehir/oyun
+          if [ -f index.html ]; then
+            APP=$(grep -l 'namespace' build*.gradle | head -1)
+            ROOT=$(grep -l 'apply false' build*.gradle | head -1)
+            cp "$APP" app/build.gradle
+            cp "$ROOT" /tmp/root.gradle
+            rm build*.gradle
+            mv /tmp/root.gradle build.gradle
+            mv test.keystore app/
+            mv AndroidManifest.xml app/src/main/
+            mv MainActivity.java app/src/main/java/com/minisehir/oyun/
+            mv index.html app/src/main/assets/
+          fi
+      - name: Three.js ekle
         run: |
           A=app/src/main/assets
           curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o $A/three.min.js
